@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О сервере - Веб-сервер на Java</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>О веб-сервере</h1>
+        <p>Техническая информация и возможности сервера</p>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav-links">
+            <li><a href="/">На главную</a></li>
+            <li><a href="/example.txt">Текстовый файл</a></li>
+            <li><a href="/00.jpg">Изображение</a></li>
+            <li><a href="#specs">Спецификации</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <h2 class="section-title">Технические характеристики</h2>
+
+        <h3>Архитектура:</h3>
+        <pre><code>Структура проекта:
+            ikzamen/
+            ├── src/
+            │   ├── Main.java
+            │   ├── server/
+            │   │   ├── HttpServer.java
+            │   │   ├── RequestHandler.java
+            │   │   └── FileUtils.java
+            │   └── config/
+            │       └── MimeTypes.java
+            └── static/
+                ├── index.html
+                ├── style.css
+                ├── example.txt
+                └── about.html</code></pre>
+
+        <div class="info-box">
+            <h3 class="info-title">Поддерживаемые форматы</h3>
+            <ul style="color: #4a5568; line-height: 1.8; margin-left: 20px;">
+                <li><strong>.txt</strong> - текстовые файлы (UTF-8)</li>
+                <li><strong>.html / .htm</strong> - HTML страницы</li>
+                <li><strong>.css</strong> - таблицы стилей</li>
+                <li><strong>.jpg / .jpeg</strong> - изображения JPEG</li>
+                <li><strong>.png</strong> - изображения PNG</li>
+            </ul>
+        </div>
+
+        <div id="specs">
+            <h3 class="section-title">Особенности сервера</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h4 style="color: #2c5282; margin-bottom: 10px;">Безопасность</h4>
+                    <p>Защита от path traversal атак, проверка корректности путей, безопасная обработка запросов.</p>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h4 style="color: #2c5282; margin-bottom: 10px;">Производительность</h4>
+                    <p>Многопоточная обработка запросов, пул потоков для одновременного обслуживания клиентов.</p>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h4 style="color: #2c5282; margin-bottom: 10px;">Совместимость</h4>
+                    <p>Корректная отправка MIME-типов, поддержка UTF-8, правильные HTTP заголовки.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3 class="section-title">Как работает сервер</h3>
+            <div style="background: #ebf8ff; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                <p>1. Клиент отправляет HTTP GET запрос на сервер</p>
+                <p>2. Сервер анализирует запрошенный путь к файлу</p>
+                <p>3. Проверяется существование файла в папке static/</p>
+                <p>4. Определяется MIME-тип по расширению файла</p>
+                <p>5. Файл читается и отправляется клиенту с правильными заголовками</p>
+                <p>6. Если файл не найден - отправляется ошибка 404</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <h3 class="section-title">Попробуйте сервер</h3>
+            <p>Откройте любой из доступных файлов:</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 15px;">
+                <a href="/" class="btn">Главная страница</a>
+                <a href="/example.txt" class="btn">Текстовый файл</a>
+                <a href="/00.jpg" class="btn btn-secondary">Изображение</a>
+                <a href="/style.css" class="btn">CSS стили</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Веб-сервер на Java • Порт: 8085</p>
+        <p><a href="/">Вернуться на главную</a></p>
+    </footer>
+</div>
+
+<script>
+    // Простой скрипт для обновления времени
+    function updateTime() {
+        const now = new Date();
+        const timeElement = document.querySelector('.footer p');
+        if (timeElement) {
+            const timeString = now.toLocaleTimeString('ru-RU');
+            document.querySelector('.footer p').innerHTML =
+                `Веб-сервер на Java • ${now.toLocaleDateString('ru-RU')} ${timeString}`;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        updateTime();
+        setInterval(updateTime, 1000);
+    });
+</script>
+</body>
+</html>

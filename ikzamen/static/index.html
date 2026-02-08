@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-сервер на Java</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <!-- Шапка -->
+    <header class="header">
+        <h1>Веб-сервер на Java</h1>
+        <p>Статический файловый сервер с поддержкой различных форматов</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">
+            Порт: 8085 | Файлов: <span id="fileCount">5</span>
+        </p>
+    </header>
+
+    <!-- Навигация -->
+    <nav class="nav">
+        <ul class="nav-links">
+            <li><a href="/">Главная</a></li>
+            <li><a href="/about.html">О сервере</a></li>
+            <li><a href="javascript:location.reload()">Обновить страницу</a></li>
+            <li><a href="#files">Все файлы</a></li>
+        </ul>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <h2 class="section-title">Быстрый доступ</h2>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px;">
+            <a href="/example.txt" class="btn">📄 example.txt</a>
+            <a href="/00.jpg" class="btn btn-secondary">🖼️ 00.jpg</a>
+            <a href="/about.html" class="btn">📋 about.html</a>
+            <a href="/style.css" class="btn">🎨 style.css</a>
+        </div>
+
+        <!-- Файлы на сервере -->
+        <h2 class="section-title" id="files">Файлы на сервере</h2>
+        <p style="margin-bottom: 20px;">Нажмите на любой файл для просмотра или скачивания:</p>
+
+        <div class="files-grid">
+            <!-- index.html -->
+            <div class="file-card html-file">
+                <a href="/index.html" class="file-link">
+                    <div class="file-name">index.html</div>
+                    <div class="file-type">HTML документ</div>
+                    <div class="file-size">Главная страница сервера</div>
+                </a>
+            </div>
+
+            <!-- about.html -->
+            <div class="file-card html-file">
+                <a href="/about.html" class="file-link">
+                    <div class="file-name">about.html</div>
+                    <div class="file-type">HTML документ</div>
+                    <div class="file-size">Информация о сервере</div>
+                </a>
+            </div>
+
+            <!-- style.css -->
+            <div class="file-card css-file">
+                <a href="/style.css" class="file-link">
+                    <div class="file-name">style.css</div>
+                    <div class="file-type">CSS стили</div>
+                    <div class="file-size">Стили для всех страниц</div>
+                </a>
+            </div>
+
+            <!-- example.txt -->
+            <div class="file-card text-file">
+                <a href="/example.txt" class="file-link">
+                    <div class="file-name">example.txt</div>
+                    <div class="file-type">Текстовый файл</div>
+                    <div class="file-size">Пример текстового файла</div>
+                </a>
+            </div>
+
+            <!-- 00.jpg -->
+            <div class="file-card image-file">
+                <a href="/00.jpg" class="file-link">
+                    <div class="file-name">00.jpg</div>
+                    <div class="file-type">Изображение JPEG</div>
+                    <div class="file-size">Пример изображения</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Информация о сервере -->
+        <div class="info-box">
+            <h3 class="info-title">Как использовать сервер</h3>
+            <p class="info-text">
+                1. Поместите файлы в папку <code>static/</code><br>
+                2. Файлы станут доступны по адресу: <code>http://localhost:8085/имя_файла</code><br>
+                3. Поддерживаются: .txt, .html, .css, .jpg, .jpeg, .png<br>
+                4. Для текстовых файлов используется кодировка UTF-8
+            </p>
+        </div>
+
+        <!-- Форма для тестирования -->
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 30px;">
+            <h3 class="section-title">Быстрая навигация</h3>
+            <p>Введите имя файла для быстрого перехода:</p>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <input type="text" id="fileInput" placeholder="Введите имя файла (например: example.txt)"
+                       style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                <button onclick="goToFile()" class="btn btn-small">Перейти</button>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                Примеры: example.txt, about.html, style.css, 00.jpg
+            </p>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <p>Веб-сервер на Java • <span id="currentTime"></span></p>
+        <p>Для остановки сервера нажмите Ctrl+C в консоли</p>
+        <p><a href="/">Главная</a> | <a href="/about.html">О сервере</a></p>
+    </footer>
+</div>
+
+<script>
+    // Обновление времени
+    function updateTime() {
+        const now = new Date();
+        const timeString = now.toLocaleString('ru-RU', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+        document.getElementById('currentTime').textContent = timeString;
+    }
+
+    // Переход к файлу
+    function goToFile() {
+        const input = document.getElementById('fileInput');
+        const fileName = input.value.trim();
+
+        if (fileName) {
+            // Добавляем слеш если его нет
+            const url = fileName.startsWith('/') ? fileName : '/' + fileName;
+            window.location.href = url;
+        } else {
+            alert('Введите имя файла');
+        }
+    }
+
+    // Подсчет файлов
+    function updateFileCount() {
+        const fileCards = document.querySelectorAll('.file-card');
+        document.getElementById('fileCount').textContent = fileCards.length;
+    }
+
+    // Обработка нажатия Enter в поле ввода
+    document.getElementById('fileInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            goToFile();
+        }
+    });
+
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', function() {
+        updateTime();
+        updateFileCount();
+        setInterval(updateTime, 1000);
+
+        // Добавляем файл в URL если есть хэш
+        if (window.location.hash === '#files') {
+            document.getElementById('files').scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+</script>
+</body>
+</html>
